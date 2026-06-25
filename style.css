@@ -87,9 +87,10 @@ body {
 .logo-badge {
     width: 72px;
     height: 72px;
-    background: var(--yellow);
+    background: var(--black);
+    border: 2px solid var(--yellow);
     color: var(--black);
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 800;
     border-radius: 16px;
     display: flex;
@@ -354,8 +355,34 @@ h2 {
     }
 }
 
-.result-text {
+.checklist {
+    list-style: none;
+    width: 100%;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checklist li {
     font-size: 15px;
+    color: var(--light-gray);
+    padding-left: 28px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.result-text {
+    font-size: 18px;
     color: var(--light-gray);
     text-align: center;
     line-height: 1.7;
