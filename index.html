@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube dos Aprovados - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Barra de progresso -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Tela 0: Inicio -->
+        <div class="step active" id="step0">
+            <div class="step-content intro">
+                <div class="logo-badge">CA</div>
+                <h1>Clube dos Aprovados</h1>
+                <p class="subtitle">Descubra os melhores concursos para o seu perfil e receba uma apostila personalizada para começar a estudar hoje mesmo.</p>
+                <button class="btn-primary" onclick="nextStep(1)">Começar agora</button>
+            </div>
+        </div>
+
+        <!-- Tela 1: Situacao atual -->
+        <div class="step" id="step1">
+            <div class="step-content">
+                <span class="step-label">Pergunta 1 de 4</span>
+                <h2>Você está estudando para um concurso específico ou ainda não decidiu qual prestar?</h2>
+                <div class="options-grid single-col">
+                    <button class="option-card" onclick="selectAndNext(this, 'situacao', 'Um concurso específico', 2)">
+                        <span class="option-icon">🎯</span>
+                        <span class="option-text">Um concurso específico</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'situacao', 'Ainda não decidi', 2)">
+                        <span class="option-icon">🤔</span>
+                        <span class="option-text">Ainda não decidi</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela 2: Estado -->
+        <div class="step" id="step2">
+            <div class="step-content">
+                <span class="step-label">Pergunta 2 de 4</span>
+                <h2>Em qual estado você mora?</h2>
+                <div class="options-grid states-grid">
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'AC', 3)">AC</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'AL', 3)">AL</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'AP', 3)">AP</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'AM', 3)">AM</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'BA', 3)">BA</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'CE', 3)">CE</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'DF', 3)">DF</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'ES', 3)">ES</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'GO', 3)">GO</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'MA', 3)">MA</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'MT', 3)">MT</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'MS', 3)">MS</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'MG', 3)">MG</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'PA', 3)">PA</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'PB', 3)">PB</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'PR', 3)">PR</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'PE', 3)">PE</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'PI', 3)">PI</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'RJ', 3)">RJ</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'RN', 3)">RN</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'RS', 3)">RS</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'RO', 3)">RO</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'RR', 3)">RR</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'SC', 3)">SC</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'SP', 3)">SP</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'SE', 3)">SE</button>
+                    <button class="option-card state-card" onclick="selectAndNext(this, 'estado', 'TO', 3)">TO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela 3: Loading pesquisa -->
+        <div class="step" id="step3">
+            <div class="step-content loading-screen">
+                <div class="spinner"></div>
+                <h2>Pesquisando concursos...</h2>
+                <p class="loading-text">Buscando oportunidades recentes e previstas para os próximos meses na sua região.</p>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="loadingBar1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela 4: Dificuldade -->
+        <div class="step" id="step4">
+            <div class="step-content">
+                <span class="step-label">Pergunta 3 de 4</span>
+                <h2>Você possui dificuldade em alguma área específica dos estudos?</h2>
+                <div class="options-grid single-col">
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Português e Redação', 5)">
+                        <span class="option-icon">📝</span>
+                        <span class="option-text">Português e Redação</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Raciocínio Lógico e Matemática', 5)">
+                        <span class="option-icon">🔢</span>
+                        <span class="option-text">Raciocínio Lógico e Matemática</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Direito Constitucional', 5)">
+                        <span class="option-icon">⚖️</span>
+                        <span class="option-text">Direito Constitucional</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Direito Administrativo', 5)">
+                        <span class="option-icon">📋</span>
+                        <span class="option-text">Direito Administrativo</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Informática', 5)">
+                        <span class="option-icon">💻</span>
+                        <span class="option-text">Informática</span>
+                    </button>
+                    <button class="option-card" onclick="selectAndNext(this, 'dificuldade', 'Não tenho dificuldade específica', 5)">
+                        <span class="option-icon">✅</span>
+                        <span class="option-text">Não tenho dificuldade específica</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela 5: Areas de interesse -->
+        <div class="step" id="step5">
+            <div class="step-content">
+                <span class="step-label">Pergunta 4 de 4</span>
+                <h2>Quais áreas do serviço público você tem interesse em atuar?</h2>
+                <p class="hint">Selecione uma ou mais opções</p>
+                <div class="options-grid single-col multi-select">
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">🏛️</span>
+                        <span class="option-text">INSS</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">🚔</span>
+                        <span class="option-text">Polícia (Civil/Militar)</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">🚒</span>
+                        <span class="option-text">Corpo de Bombeiros</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">🛡️</span>
+                        <span class="option-text">GCM (Guarda Municipal)</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">🏥</span>
+                        <span class="option-text">Saúde</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">⚖️</span>
+                        <span class="option-text">Tribunais / Judiciário</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">📊</span>
+                        <span class="option-text">Administrativa / Fiscal</span>
+                    </button>
+                    <button class="option-card" onclick="toggleOption(this)">
+                        <span class="option-icon">📚</span>
+                        <span class="option-text">Educação</span>
+                    </button>
+                    <button class="option-card outro-card" onclick="toggleOutro(this)">
+                        <span class="option-icon">✏️</span>
+                        <span class="option-text">Outro</span>
+                    </button>
+                </div>
+                <div class="outro-input-wrapper" id="outroWrapper" style="display: none;">
+                    <input type="text" id="outroInput" class="outro-input" placeholder="Digite a área desejada..." maxlength="100">
+                </div>
+                <button class="btn-primary btn-continue" id="btnContinue" onclick="submitAreas()" disabled>Continuar</button>
+            </div>
+        </div>
+
+        <!-- Tela 6: Loading final -->
+        <div class="step" id="step6">
+            <div class="step-content loading-screen">
+                <div class="spinner"></div>
+                <h2>Criando uma apostila personalizada para você...</h2>
+                <p class="loading-text" id="loadingStatus">Analisando seu perfil</p>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="loadingBar2"></div>
+                </div>
+                <span class="loading-percent" id="loadingPercent">0%</span>
+            </div>
+        </div>
+
+        <!-- Tela 7: Resultado -->
+        <div class="step" id="step7">
+            <div class="step-content result-screen">
+                <div class="check-icon">✓</div>
+                <h2>Pronto!</h2>
+                <p class="result-text">Já criamos sua apostila e vamos redirecionar você para o pagamento. Após a confirmação, o acesso à plataforma será enviado para o seu e-mail.</p>
+                <a href="https://pay.hotmart.com/V106324630D?checkoutMode=10" class="btn-primary btn-checkout">Acessar agora</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
