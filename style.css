@@ -81,6 +81,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
 }
 
 /* Tela inicial */
@@ -177,6 +178,41 @@ h2 {
 
 .btn-continue {
     margin-top: 20px;
+}
+
+/* Botao voltar */
+.btn-back {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+    color: var(--gray);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 10px 6px 6px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--yellow);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-back:active {
+    transform: scale(0.96);
+}
+
+.btn-back + .step-label {
+    margin-top: 32px;
 }
 
 /* Cards de opcao */

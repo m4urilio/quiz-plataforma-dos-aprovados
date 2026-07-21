@@ -28,6 +28,7 @@
         <!-- Tela 1: Situacao atual -->
         <div class="step" id="step1">
             <div class="step-content">
+                <button class="btn-back" onclick="prevStep(0)">← Voltar</button>
                 <span class="step-label">Pergunta 1 de 4</span>
                 <h2>Você está estudando para um concurso específico ou ainda não decidiu qual prestar?</h2>
                 <div class="options-grid single-col">
@@ -46,6 +47,7 @@
         <!-- Tela 2: Estado -->
         <div class="step" id="step2">
             <div class="step-content">
+                <button class="btn-back" onclick="prevStep(1)">← Voltar</button>
                 <span class="step-label">Pergunta 2 de 4</span>
                 <h2>Em qual estado você mora?</h2>
                 <div class="options-grid states-grid">
@@ -95,6 +97,7 @@
         <!-- Tela 4: Dificuldade -->
         <div class="step" id="step4">
             <div class="step-content">
+                <button class="btn-back" onclick="prevStep(2)">← Voltar</button>
                 <span class="step-label">Pergunta 3 de 4</span>
                 <h2>Você possui dificuldade em alguma área específica dos estudos?</h2>
                 <div class="options-grid single-col">
@@ -129,6 +132,7 @@
         <!-- Tela 5: Areas de interesse -->
         <div class="step" id="step5">
             <div class="step-content">
+                <button class="btn-back" onclick="prevStep(4)">← Voltar</button>
                 <span class="step-label">Pergunta 4 de 4</span>
                 <h2>Quais áreas do serviço público você tem interesse em atuar?</h2>
                 <p class="hint">Selecione uma ou mais opções</p>
@@ -204,7 +208,7 @@
                     <li>Kit de 15 mapas mentais de cada área</li>
                 </ul>
                 <p class="result-text">Já criamos sua apostila e vamos redirecionar você para o pagamento. Após a confirmação, o acesso à plataforma será enviado para o seu e-mail.</p>
-                <a href="https://pay.hotmart.com/V106324630D?checkoutMode=10" class="btn-primary btn-checkout">Acessar agora</a>
+                <a href="#" id="checkoutLink" class="btn-primary btn-checkout">Acessar agora</a>
             </div>
         </div>
     </div>

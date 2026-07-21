@@ -1,8 +1,10 @@
-const CHECKOUT_URL = 'https://pay.hotmart.com/V106324630D?checkoutMode=10';
+const CHECKOUT_URL = 'https://ggcheckout.app/checkout/v5/PjnJf2LqO5CTPynNOWu6';
 const TOTAL_STEPS = 8; // 0-7
 
 let currentStep = 0;
 const answers = {};
+
+document.getElementById('checkoutLink').href = CHECKOUT_URL;
 
 function updateProgress() {
     const percent = (currentStep / (TOTAL_STEPS - 1)) * 100;
@@ -33,6 +35,10 @@ function nextStep(step) {
     if (step === 6) {
         startFinalLoading();
     }
+}
+
+function prevStep(step) {
+    showStep(step);
 }
 
 function selectAndNext(element, key, value, nextStepNum) {
